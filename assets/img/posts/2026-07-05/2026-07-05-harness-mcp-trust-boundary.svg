@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760"
+     font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="ah" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0 10 3.5 0 7" fill="#B22"/>
+    </marker>
+    <marker id="ahg" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0 10 3.5 0 7" fill="#1A5276"/>
+    </marker>
+    <marker id="ahy" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0 10 3.5 0 7" fill="#C68214"/>
+    </marker>
+    <marker id="ahrd" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0 10 3.5 0 7" fill="#B22"/>
+    </marker>
+  </defs>
+
+  <rect width="1400" height="760" fill="#F5F5F5"/>
+
+  <!-- Title -->
+  <text x="700" y="30" text-anchor="middle" font-size="20" font-weight="bold"
+        fill="#1A1A2E">Trust Boundary: Untrusted Harness vs. MCP Server</text>
+
+  <!-- ── Zone backgrounds ──────────────────────────────────────────────── -->
+  <rect x="10"  y="42" width="370" height="708" rx="8"
+        fill="#FDEDEC" stroke="#C0392B" stroke-width="2.5" opacity="0.55"/>
+  <text x="195" y="62" text-anchor="middle" font-size="12" font-weight="bold"
+        fill="#922B21">UNTRUSTED ZONE</text>
+
+  <rect x="390" y="42" width="620" height="708" rx="8"
+        fill="#EAFAF1" stroke="#1B4332" stroke-width="3" opacity="0.55"/>
+  <text x="700" y="62" text-anchor="middle" font-size="12" font-weight="bold"
+        fill="#1B4332">MCP SERVER — Trust Boundary</text>
+
+  <rect x="1020" y="42"  width="370" height="350" rx="8"
+        fill="#FEF9E7" stroke="#C68214" stroke-width="2" opacity="0.55"/>
+  <text x="1205" y="62" text-anchor="middle" font-size="12" font-weight="bold"
+        fill="#7D6608">OUT-OF-BAND</text>
+
+  <rect x="1020" y="402" width="370" height="348" rx="8"
+        fill="#EAF2FF" stroke="#1A5276" stroke-width="2" opacity="0.55"/>
+  <text x="1205" y="422" text-anchor="middle" font-size="12" font-weight="bold"
+        fill="#1A5276">PROTECTED</text>
+
+  <!-- ── Untrusted boxes ───────────────────────────────────────────────── -->
+  <rect x="22" y="75" width="346" height="195" rx="7" fill="#FADBD8" stroke="#E74C3C" stroke-width="1.6"/>
+  <text x="195" y="97" text-anchor="middle" font-size="13" font-weight="bold" fill="#7B241C">LLM Context</text>
+  <text x="38"  y="118" font-size="11.5" fill="#333">Processes prompts and tool results.</text>
+  <text x="38"  y="138" font-size="11.5" fill="#333">Exposed to indirect prompt injection.</text>
+  <text x="38"  y="158" font-size="11.5" fill="#333">May hallucinate or misread context.</text>
+  <text x="38"  y="178" font-size="11.5" fill="#333">Proposes tool calls autonomously.</text>
+  <text x="38"  y="198" font-size="11.5" fill="#8B1A1A" font-style="italic">Cannot be trusted to self-approve.</text>
+  <text x="38"  y="218" font-size="11.5" fill="#333">Passes only challenge_id + otp.</text>
+  <text x="38"  y="254" font-size="11" fill="#8B1A1A"> Phase 1 call</text>
+  <text x="38"  y="274" font-size="11" fill="#8B1A1A"> Phase 2 confirmation</text>
+
+  <rect x="22" y="315" width="346" height="195" rx="7" fill="#FADBD8" stroke="#E74C3C" stroke-width="1.6"/>
+  <text x="195" y="337" text-anchor="middle" font-size="13" font-weight="bold" fill="#7B241C">Harness</text>
+  <text x="38"  y="358" font-size="11.5" fill="#333">Displays permission prompts.</text>
+  <text x="38"  y="378" font-size="11.5" fill="#333">May be bypassed or compromised.</text>
+  <text x="38"  y="398" font-size="11.5" fill="#8B1A1A" font-style="italic">e.g. --dangerously-skip-permissions</text>
+  <text x="38"  y="418" font-size="11.5" fill="#333">From the server's perspective:</text>
+  <text x="38"  y="438" font-size="11.5" fill="#8B1A1A" font-weight="bold">the harness is just a client.</text>
+  <text x="38"  y="478" font-size="11" fill="#333">Even if the harness is compromised,</text>
+  <text x="38"  y="496" font-size="11" fill="#333">a valid TOTP is still required.</text>
+
+  <!-- ── MCP Server boxes ──────────────────────────────────────────────── -->
+  <rect x="402" y="75" width="596" height="90" rx="7" fill="#D5F5E3" stroke="#2D6A4F" stroke-width="1.5"/>
+  <text x="700" y="97" text-anchor="middle" font-size="13" font-weight="bold" fill="#1B4332">SecurePipeline</text>
+  <text x="418" y="118" font-size="11.5" fill="#1A3A2A">Sanitizes all Target API data before it reaches the MCP client.</text>
+  <text x="418" y="138" font-size="11.5" fill="#1A3A2A">Prompt-injection firewall (disabled by default (optional)).</text>
+
+  <rect x="402" y="180" width="285" height="250" rx="7" fill="#B7E4C7" stroke="#1B4332" stroke-width="2"/>
+  <text x="544" y="202" text-anchor="middle" font-size="13" font-weight="bold" fill="#1B4332">TOTP Gate</text>
+  <text x="416" y="224" font-size="11.5" fill="#1A3A2A">Verify OTP (+/-window,</text>
+  <text x="416" y="243" font-size="11.5" fill="#1A3A2A">hmac.compare_digest)</text>
+  <text x="416" y="270" font-size="11.5" fill="#1A3A2A">Replay guard:</text>
+  <text x="416" y="289" font-size="11.5" fill="#1A3A2A">(otp, matched_step)</text>
+  <text x="416" y="308" font-size="11.5" fill="#1A3A2A">per-session set</text>
+  <text x="416" y="335" font-size="11.5" fill="#1A3A2A">Rate-limit failed attempts.</text>
+  <text x="416" y="354" font-size="11.5" fill="#1A3A2A">Fail-closed by default.</text>
+  <text x="416" y="381" font-size="11.5" fill="#8B1A1A" font-weight="bold">OTP + challenge_id only.</text>
+  <text x="416" y="399" font-size="11.5" fill="#8B1A1A" font-weight="bold">No target params accepted.</text>
+
+  <rect x="703" y="180" width="285" height="250" rx="7" fill="#D5F5E3" stroke="#2D6A4F" stroke-width="1.5"/>
+  <text x="845" y="202" text-anchor="middle" font-size="13" font-weight="bold" fill="#1B4332">ChallengeStore</text>
+  <text x="717" y="224" font-size="11.5" fill="#1A3A2A">Server-side records:</text>
+  <text x="717" y="250" font-size="11.5" fill="#8B1A1A" font-weight="bold">execution_data (frozen)</text>
+  <text x="717" y="270" font-size="11.5" fill="#1A3A2A">session_id binding</text>
+  <text x="717" y="290" font-size="11.5" fill="#1A3A2A">TTL + single-use consume</text>
+  <text x="717" y="317" font-size="11.5" fill="#1A3A2A">challenge_id = random</text>
+  <text x="717" y="336" font-size="11.5" fill="#1A3A2A">128-bit opaque handle</text>
+  <text x="717" y="363" font-size="11.5" fill="#8B1A1A" font-weight="bold">execution_data is never</text>
+  <text x="717" y="381" font-size="11.5" fill="#8B1A1A" font-weight="bold">re-read from the caller.</text>
+
+  <!-- internal TOTP Gate ↔ ChallengeStore arrows -->
+  <line x1="688" y1="295" x2="703" y2="295" stroke="#2D6A4F" stroke-width="1.5"
+        marker-end="url(#ahg)"/>
+  <line x1="703" y1="315" x2="688" y2="315" stroke="#2D6A4F" stroke-width="1.5"
+        marker-end="url(#ahg)"/>
+  <text x="694" y="291" text-anchor="middle" font-size="9" fill="#2D6A4F">consume</text>
+  <text x="694" y="329" text-anchor="middle" font-size="9" fill="#2D6A4F">data</text>
+
+  <rect x="402" y="447" width="596" height="200" rx="7" fill="#D5F5E3" stroke="#2D6A4F" stroke-width="1.5"/>
+  <text x="700" y="470" text-anchor="middle" font-size="13" font-weight="bold" fill="#1B4332">ExecutorRegistry</text>
+  <text x="416" y="493" font-size="11.5" fill="#1A3A2A">Registered callables keyed by ExecutorName.</text>
+  <text x="416" y="516" font-size="11.5" fill="#1A3A2A">Reads execution_data from ChallengeRecord.</text>
+  <text x="416" y="539" font-size="11.5" fill="#8B1A1A" font-weight="bold">Never re-accepts target parameters from the confirm_action call.</text>
+  <text x="416" y="562" font-size="11.5" fill="#1A3A2A">Dispatches to Target API using server-stored parameters only.</text>
+  <text x="416" y="588" font-size="11.5" fill="#1A3A2A">Executors: isolate, unisolate, quarantine, collect, critical_action_7, ...</text>
+  <text x="416" y="614" font-size="11.5" fill="#1A3A2A">Startup assertion verifies every ExecutorName has a registered callable.</text>
+  <text x="416" y="637" font-size="11.5" fill="#1A3A2A">Plugin tools are dispatched via the plugin executor.</text>
+
+  <!-- TOTP Gate → ExecutorRegistry (internal downward) -->
+  <line x1="544" y1="431" x2="544" y2="447" stroke="#1B4332" stroke-width="1.5" marker-end="url(#ahg)"/>
+
+  <!-- ── OOB box ─────────────────────────────────────────────────────────── -->
+  <rect x="1032" y="75" width="346" height="295" rx="7" fill="#FEF3CD" stroke="#D4AC0D" stroke-width="1.5"/>
+  <text x="1205" y="97" text-anchor="middle" font-size="13" font-weight="bold" fill="#7D6608">Authenticator App</text>
+  <text x="1046" y="120" font-size="11.5" fill="#444">TOTP secret shared with MCP</text>
+  <text x="1046" y="140" font-size="11.5" fill="#444">server at setup (via QR code).</text>
+  <text x="1046" y="167" font-size="11.5" fill="#444">Analyst reads the 6-digit code</text>
+  <text x="1046" y="187" font-size="11.5" fill="#444">from the authenticator app.</text>
+  <text x="1046" y="214" font-size="11.5" fill="#7D6608" font-weight="bold">Out-of-band:</text>
+  <text x="1046" y="234" font-size="11.5" fill="#444">Code is never in the prompt,</text>
+  <text x="1046" y="254" font-size="11.5" fill="#444">never in tool output, and never</text>
+  <text x="1046" y="274" font-size="11.5" fill="#444">derivable from the LLM context.</text>
+  <text x="1046" y="300" font-size="11.5" fill="#444">Analyst types it into the LLM,</text>
+  <text x="1046" y="320" font-size="11.5" fill="#444">which passes it to confirm_action.</text>
+  <text x="1046" y="347" font-size="11.5" fill="#C0392B" font-weight="bold">Extracted code expires in 30 s.</text>
+
+  <!-- ── Protected box ──────────────────────────────────────────────────── -->
+  <rect x="1032" y="435" width="346" height="295" rx="7" fill="#D6EAF8" stroke="#1A5276" stroke-width="1.5"/>
+  <text x="1205" y="457" text-anchor="middle" font-size="13" font-weight="bold" fill="#1A5276">Target API</text>
+  <text x="1046" y="480" font-size="11.5" fill="#1A3A5C">critical_action</text>
+  <text x="1046" y="500" font-size="11.5" fill="#1A3A5C">critical_action_2</text>
+  <text x="1046" y="520" font-size="11.5" fill="#1A3A5C">critical_action_3</text>
+  <text x="1046" y="540" font-size="11.5" fill="#1A3A5C">critical_action_4</text>
+  <text x="1046" y="560" font-size="11.5" fill="#1A3A5C">critical_action_5</text>
+  <text x="1046" y="580" font-size="11.5" fill="#1A3A5C">critical_action_7</text>
+  <text x="1046" y="600" font-size="11.5" fill="#1A3A5C">critical_action_8</text>
+  <text x="1046" y="627" font-size="11.5" fill="#8B1A1A" font-weight="bold">All calls use server-stored</text>
+  <text x="1046" y="645" font-size="11.5" fill="#8B1A1A" font-weight="bold">execution_data exclusively.</text>
+
+  <!-- ── Inter-zone arrows ──────────────────────────────────────────────── -->
+  <!-- Untrusted → MCP: critical_action (Phase 1) -->
+  <line x1="369" y1="195" x2="402" y2="195" stroke="#C0392B" stroke-width="1.8"
+        marker-end="url(#ah)"/>
+  <text x="355" y="188" text-anchor="end" font-size="10" fill="#C0392B">critical_action(…)</text>
+
+  <!-- MCP → Untrusted: challenge_id return -->
+  <line x1="402" y1="222" x2="369" y2="222" stroke="#C0392B" stroke-width="1.5"
+        stroke-dasharray="6,4" marker-end="url(#ah)"/>
+  <text x="355" y="239" text-anchor="end" font-size="10" fill="#C0392B">{challenge_id}</text>
+
+  <!-- Untrusted → MCP: confirm_action (Phase 2) -->
+  <line x1="369" y1="358" x2="402" y2="358" stroke="#C0392B" stroke-width="1.8"
+        marker-end="url(#ah)"/>
+  <text x="355" y="351" text-anchor="end" font-size="10" fill="#C0392B">confirm_action(id, otp)</text>
+
+  <!-- MCP → Untrusted: action result -->
+  <line x1="402" y1="380" x2="369" y2="380" stroke="#C0392B" stroke-width="1.5"
+        stroke-dasharray="6,4" marker-end="url(#ah)"/>
+  <text x="355" y="396" text-anchor="end" font-size="10" fill="#C0392B">action result</text>
+
+  <!-- ExecutorRegistry → Target API -->
+  <line x1="1000" y1="548" x2="1032" y2="548" stroke="#1A5276" stroke-width="1.8"
+        marker-end="url(#ahg)"/>
+  <text x="1028" y="541" text-anchor="end" font-size="10" fill="#1A5276">POST /api/critical-action</text>
+  <text x="1028" y="556" text-anchor="end" font-size="10" fill="#1A5276">(exec_data)</text>
+
+  <!-- OOB note: short dashed line from Authenticator zone boundary to left zone -->
+  <!-- Routed below all MCP boxes to avoid any overlap -->
+  <text x="195" y="540" text-anchor="middle" font-size="10.5" fill="#7D6608"
+        font-style="italic">(Analyst reads code</text>
+  <text x="195" y="557" text-anchor="middle" font-size="10.5" fill="#7D6608"
+        font-style="italic">out-of-band, then</text>
+  <text x="195" y="574" text-anchor="middle" font-size="10.5" fill="#7D6608"
+        font-style="italic">provides it to LLM)</text>
+
+</svg>

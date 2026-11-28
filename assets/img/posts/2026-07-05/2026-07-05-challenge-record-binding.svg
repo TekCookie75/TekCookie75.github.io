@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="860"
+     font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="ah" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0 10 3.5 0 7" fill="#333"/>
+    </marker>
+    <marker id="ahr" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0 10 3.5 0 7" fill="#C0392B"/>
+    </marker>
+  </defs>
+
+  <rect width="1400" height="860" fill="#FAFAFA"/>
+
+  <!-- Title -->
+  <text x="700" y="34" text-anchor="middle" font-size="21" font-weight="bold"
+        fill="#1A1A2E">Action Binding via Challenge Record Indirection</text>
+
+  <!-- Phase column backgrounds -->
+  <rect x="10"  y="48" width="650" height="750" rx="8"
+        fill="#EBF5FB" stroke="#2874A6" stroke-width="2" opacity="0.4"/>
+  <text x="335" y="69" text-anchor="middle" font-size="14" font-style="italic"
+        font-weight="bold" fill="#1A3D6E">Phase 1 — Challenge Creation</text>
+
+  <rect x="740" y="48" width="650" height="750" rx="8"
+        fill="#EAFAF1" stroke="#1A5C4A" stroke-width="2" opacity="0.4"/>
+  <text x="1065" y="69" text-anchor="middle" font-size="14" font-style="italic"
+        font-weight="bold" fill="#1A5C4A">Phase 2 — Confirmation</text>
+
+  <!-- ── Phase 1 boxes ─────────────────────────────────────────────────── -->
+
+  <!-- Box 1: LLM calls critical_action  y=78–220 -->
+  <rect x="22" y="78" width="626" height="142" rx="7" fill="#FADBD8" stroke="#E74C3C" stroke-width="1.8"/>
+  <text x="335" y="99" text-anchor="middle" font-size="13" font-weight="bold" fill="#7B241C">
+    LLM calls critical_action(…)</text>
+  <text x="45" y="123" font-size="12" fill="#333" font-family="monospace">target_id      =  &#34;server-01&#34;</text>
+  <text x="45" y="145" font-size="12" fill="#333" font-family="monospace">action_type  =  &#34;Full&#34;</text>
+  <text x="45" y="167" font-size="12" fill="#333" font-family="monospace">comment         =  &#34;suspicious activity&#34;</text>
+  <text x="45" y="203" font-size="11.5" fill="#444">These parameters are stored server-side. They are NOT returned to the LLM.</text>
+
+  <!-- Down arrow -->
+  <line x1="335" y1="221" x2="335" y2="246" stroke="#333" stroke-width="1.8" marker-end="url(#ah)"/>
+
+  <!-- Box 2: ChallengeRecord created  y=250–490 -->
+  <rect x="22" y="250" width="626" height="240" rx="7" fill="#D5F5E3" stroke="#1B4332" stroke-width="1.8"/>
+  <text x="335" y="273" text-anchor="middle" font-size="13" font-weight="bold" fill="#1B4332">
+    Server creates ChallengeRecord</text>
+  <text x="45" y="299" font-size="12" fill="#1A3A2A" font-family="monospace">challenge_id  =  secrets.token_urlsafe(16)   [128-bit]</text>
+  <text x="45" y="321" font-size="12" fill="#1A3A2A" font-family="monospace">tool_name     =  &#34;critical_action&#34;</text>
+  <text x="45" y="343" font-size="12" fill="#1A3A2A" font-family="monospace">execution_data = {</text>
+  <text x="45" y="363" font-size="12" fill="#1A3A2A" font-family="monospace">  target_id:      &#34;server-01&#34;,</text>
+  <text x="45" y="383" font-size="12" fill="#1A3A2A" font-family="monospace">  action_type:  &#34;Full&#34;,</text>
+  <text x="45" y="403" font-size="12" fill="#1A3A2A" font-family="monospace">  comment:         &#34;suspicious activity&#34;</text>
+  <text x="45" y="423" font-size="12" fill="#1A3A2A" font-family="monospace">}</text>
+  <text x="45" y="443" font-size="12" fill="#1A3A2A" font-family="monospace">session_id    =  &lt;current MCP session&gt;</text>
+  <text x="45" y="469" font-size="11.5" fill="#8B1A1A" font-weight="bold">
+    >> execution_data is FROZEN here — stored server-side, never sent to LLM</text>
+
+  <!-- Down arrow -->
+  <line x1="335" y1="491" x2="335" y2="516" stroke="#333" stroke-width="1.8" marker-end="url(#ah)"/>
+
+  <!-- Box 3: Returned to LLM  y=520–650 -->
+  <rect x="22" y="520" width="626" height="130" rx="7" fill="#FADBD8" stroke="#E74C3C" stroke-width="1.8"/>
+  <text x="335" y="542" text-anchor="middle" font-size="13" font-weight="bold" fill="#7B241C">
+    Returned to LLM</text>
+  <text x="45" y="567" font-size="12" fill="#333" font-family="monospace">pending_confirmation = true</text>
+  <text x="45" y="589" font-size="12" fill="#333" font-family="monospace">challenge_id = &#34;&lt;opaque 128-bit handle&gt;&#34;</text>
+  <text x="45" y="611" font-size="12" fill="#333">"Provide your TOTP code to confirm this action."</text>
+  <text x="45" y="635" font-size="11.5" fill="#8B1A1A" font-style="italic">
+    execution_data is NOT in this response.</text>
+
+  <!-- ── Phase 2 boxes ─────────────────────────────────────────────────── -->
+
+  <!-- Box 1: LLM calls confirm_action  y=78–220 -->
+  <rect x="752" y="78" width="626" height="142" rx="7" fill="#FADBD8" stroke="#E74C3C" stroke-width="1.8"/>
+  <text x="1065" y="99" text-anchor="middle" font-size="13" font-weight="bold" fill="#7B241C">
+    LLM calls confirm_action(…)</text>
+  <text x="775" y="123" font-size="12" fill="#333" font-family="monospace">challenge_id  =  &#34;&lt;opaque handle&gt;&#34;</text>
+  <text x="775" y="145" font-size="12" fill="#333" font-family="monospace">otp           =  &#34;123456&#34;</text>
+  <rect x="752" y="160" width="626" height="42" rx="0"
+        fill="#FDECEA" opacity="0.9"/>
+  <text x="1065" y="176" text-anchor="middle" font-size="12" fill="#8B1A1A" font-weight="bold">
+    NO target parameters accepted — target_id, action_type, comment</text>
+  <text x="1065" y="195" text-anchor="middle" font-size="12" fill="#8B1A1A" font-weight="bold">
+    are not fields in this tool's schema.</text>
+
+  <!-- Down arrow -->
+  <line x1="1065" y1="221" x2="1065" y2="246" stroke="#333" stroke-width="1.8" marker-end="url(#ah)"/>
+
+  <!-- Box 2: ChallengeEngine verifies  y=250–490 -->
+  <rect x="752" y="250" width="626" height="240" rx="7" fill="#D5F5E3" stroke="#1B4332" stroke-width="1.8"/>
+  <text x="1065" y="273" text-anchor="middle" font-size="13" font-weight="bold" fill="#1B4332">
+    ChallengeEngine.verify_and_execute()</text>
+  <text x="775" y="300" font-size="12" fill="#1A3A2A">
+    1.  Verify TOTP (hmac.compare_digest, +/-window, constant-time)</text>
+  <text x="775" y="323" font-size="12" fill="#1A3A2A">
+    2.  Check (otp, matched_step) not in used_otps  [replay guard]</text>
+  <text x="775" y="346" font-size="12" fill="#1A3A2A">
+    3.  Consume ChallengeRecord (single-use, status -> confirmed)</text>
+  <text x="775" y="369" font-size="12" fill="#1A3A2A">
+    4.  Read execution_data from record</text>
+  <rect x="775" y="383" width="590" height="40" rx="4" fill="#FDECEA" opacity="0.85"/>
+  <text x="1065" y="399" text-anchor="middle" font-size="12" fill="#8B1A1A" font-weight="bold">
+    execution_data comes from server-stored ChallengeRecord,</text>
+  <text x="1065" y="416" text-anchor="middle" font-size="12" fill="#8B1A1A" font-weight="bold">
+    NOT from the confirm_action call arguments.</text>
+  <text x="775" y="453" font-size="12" fill="#1A3A2A">
+    5.  Dispatch to ExecutorRegistry with the ChallengeRecord</text>
+  <text x="775" y="476" font-size="12" fill="#1A3A2A">
+    6.  Executor calls Target API using execution_data</text>
+
+  <!-- Down arrow -->
+  <line x1="1065" y1="491" x2="1065" y2="516" stroke="#333" stroke-width="1.8" marker-end="url(#ah)"/>
+
+  <!-- Box 3: Target API call  y=520–650 -->
+  <rect x="752" y="520" width="626" height="130" rx="7" fill="#D6EAF8" stroke="#1A5276" stroke-width="1.8"/>
+  <text x="1065" y="542" text-anchor="middle" font-size="13" font-weight="bold" fill="#1A5276">
+    Target API — POST /api/critical-action</text>
+  <text x="775" y="567" font-size="12" fill="#1A3A5C" font-family="monospace">
+    target_id      =  &#34;server-01&#34;  &lt;- from execution_data</text>
+  <text x="775" y="589" font-size="12" fill="#1A3A5C" font-family="monospace">
+    action_type  =  &#34;Full&#34;    &lt;- from execution_data</text>
+  <text x="775" y="611" font-size="12" fill="#1A3A5C" font-family="monospace">
+    comment         =  &#34;…&#34;        &lt;- from execution_data</text>
+  <text x="775" y="635" font-size="11.5" fill="#1A5276" font-weight="bold">
+    Parameters are identical to what was submitted in Phase 1.</text>
+
+  <!-- ── Bridge: challenge_id connects Phase 1 → Phase 2 ───────────────── -->
+  <!-- Curved arrow from bottom of Phase 1 Col 3 to left of Phase 2 Col 1 -->
+  <!-- Path: start at right edge of P1-Box3 center (648,585), curve through gap to
+       left edge of P2-Box1 center (752,160) -->
+  <path d="M 648,585 C 700,585 700,160 752,160"
+        fill="none" stroke="#5D6D7E" stroke-width="2" stroke-dasharray="10,5"
+        marker-end="url(#ah)"/>
+  <!-- Label in gap -->
+  <rect x="665" y="340" width="70" height="90" rx="5"
+        fill="white" stroke="#AEB6BF" stroke-width="1.2"/>
+  <text x="700" y="362" text-anchor="middle" font-size="10.5" fill="#5D6D7E" font-weight="bold">challenge</text>
+  <text x="700" y="378" text-anchor="middle" font-size="10.5" fill="#5D6D7E" font-weight="bold">_id</text>
+  <text x="700" y="398" text-anchor="middle" font-size="10" fill="#5D6D7E">passes</text>
+  <text x="700" y="414" text-anchor="middle" font-size="10" fill="#5D6D7E">Phase 1</text>
+  <text x="700" y="430" text-anchor="middle" font-size="10" fill="#5D6D7E">-> Phase 2</text>
+
+  <!-- ── Key insight box ────────────────────────────────────────────────── -->
+  <rect x="20" y="678" width="1360" height="66" rx="7"
+        fill="#FFFDE7" stroke="#F9A825" stroke-width="2"/>
+  <text x="700" y="701" text-anchor="middle" font-size="13" font-weight="bold" fill="#1A1A2E">
+    Key property: challenge_id is an opaque, server-generated handle — it carries no action parameters.</text>
+  <text x="700" y="726" text-anchor="middle" font-size="12" fill="#444">
+    A rogue LLM cannot steer the action to a different target by altering the confirmation call,
+    because confirmation accepts no target fields.</text>
+
+</svg>
