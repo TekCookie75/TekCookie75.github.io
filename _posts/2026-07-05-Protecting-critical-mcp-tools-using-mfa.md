@@ -49,7 +49,7 @@ From design perspective we split the guarding mechanism across two separate MCP 
 
 A code extracted from the LLM's context expires naturally after a few seconds. Any code already used to confirm one challenge is permanently rejected for a second one.
 
-![Sequence diagram of a two-phase TOTP-guarded tool call](assets/img/posts/2026-07-05/2026-07-05-totp-guarded-tool-sequence.png)
+![Sequence diagram of a two-phase TOTP-guarded tool call](https://tekcookie75.github.io/assets/img/posts/2026-07-05/2026-07-05-totp-guarded-tool-sequence.png)
 
 ### Insertion: How TOTP Works
 
@@ -90,7 +90,7 @@ When `confirm_action(challenge_id, otp)` is called, the server:
 
 `confirm_action` accepts **no** target parameters. The LLM cannot modify `machine_id`, `isolation_type`, or any other action parameter at confirmation time, because those parameters are not part of the confirmation call's schema. The action the analyst approved is exactly the action that executes.
 
-![Challenge record indirection mechanism](assets/img/posts/2026-07-05/2026-07-05-challenge-record-binding.png)
+![Challenge record indirection mechanism](https://tekcookie75.github.io/assets/img/posts/2026-07-05/2026-07-05-challenge-record-binding.png)
 
 This achieves the same security property as cryptographically binding the token to the call details (e.g. computing `HMAC(K, T || tool_name || machine_id || nonce)`), but with a simpler construction: the binding is enforced by server-side state rather than by a custom HMAC commitment. The `challenge_id` is the commit handle; the TOTP gates its redemption.
 
